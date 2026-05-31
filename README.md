@@ -1,47 +1,83 @@
 # claim-verification
 
-A vendor-neutral **Agent Skill** for verifying second-hand information — tweets, hot-takes, news, research notes, and *other AIs' conclusions* — instead of taking them at face value.
+### Give your AI assistant a built-in fact-checker.
 
-It turns "this person/tweet/AI says X" into a disciplined process: **decompose → triage → verify against primary sources → label → log**.
+We live in a flood of screenshots, hot takes, "breaking" threads, and "well, I asked another AI and it said…". Most of it *sounds* right. A lot of it isn't.
 
-## Why
+The problem is that AI assistants — just like people — tend to agree with whatever sounds plausible. Ask one to analyze a viral post and it will often repeat the post back to you, dressed up as analysis. So the rumor doesn't get checked. It gets **amplified.**
 
-LLMs and humans both tend to accept plausible-sounding claims, especially when "another AI already concluded it." But long theses are usually **true-skeleton + false-details** mixed together. This skill encodes a repeatable workflow and a checklist of the most common distortion patterns so claims get verified instead of amplified.
+**claim-verification** is a small add-on that changes that. It teaches your AI assistant one simple habit:
 
-## What it gives the agent
+> Treat every second-hand claim as a *rumor until proven* — then go check it against the real source before repeating it.
 
-- **5-step workflow**: decompose → triage → verify → label → log
-- **Evidence ladder** (S/A/B/C): only primary sources count as "fact"; *another AI's output is a lead list, not evidence*
-- **8 distortion patterns** to flag: misattribution, circular citation, inference→fact, selective framing, stale data, marketing≠contract, unverified magnitude, conflation
-- **Confidence labels**: ✅ confirmed / 🟡 partial / 🔴 wrong / ⚠️ unverified
-- **Relationship-strength tiers**: contract > stake > partnership PR > demo > rumor
-- **Three self-checks** before concluding (designed to also work as an always-apply rule)
-- **Output template**: a verification matrix
+---
 
-## Install
+## What it actually does for you
 
-This is a standard `SKILL.md`. Drop it into any agent's skills directory.
+You paste in a tweet, a news blurb, a research note, a forum post, or even "here's what another AI told me." Instead of nodding along, your assistant will:
+
+- **Break the wall of text into separate claims** — because a long post is usually *half true, half nonsense*, tangled together. You can't accept it all or reject it all.
+- **Hunt down the original source** for each claim — the company filing, the official announcement, the real number — not just "someone on the internet said so."
+- **Label every claim honestly**:
+  - ✅ **Confirmed** — checked against a primary source
+  - 🟡 **Partly true** — right direction, important caveat
+  - 🔴 **Wrong / misleading** — contradicts the real source
+  - ⚠️ **Unverified** — couldn't find a real source, so don't trust it yet
+- **Hand you a clean summary** instead of a confident guess.
+
+The result: you find out which parts of that "amazing scoop" are real, which are stale, and which someone just made up — in minutes.
+
+---
+
+## The traps it's built to catch
+
+These are the classic ways second-hand info misleads people. The assistant learns to spot all of them:
+
+- **Wrong name attached** — Company A's big deal gets credited to Company B.
+- **Echo chamber** — three "sources" that all secretly quote the same one person.
+- **Guess turned into fact** — "could happen" quietly becomes "is happening."
+- **Cherry-picking** — only the good news gets mentioned, the bad news vanishes.
+- **Old news as new** — a years-old announcement passed off as today's.
+- **A logo isn't a contract** — appearing on a website proves nothing; a logo being removed proves nothing either.
+- **Numbers with no receipt** — a "+70% surge" or "$50M valuation" with zero source.
+- **Apples and oranges** — two similar-sounding things treated as the same thing.
+
+---
+
+## Try it in 2 minutes
+
+This works with popular AI coding/assistant apps that support "skills" (like Cursor and Claude Code). You're just dropping one file into a folder — no coding required.
+
+**Cursor**
 
 ```bash
-# Cursor (personal / global)
 mkdir -p ~/.cursor/skills/claim-verification
 cp SKILL.md ~/.cursor/skills/claim-verification/
-
-# Claude Code
-mkdir -p ~/.claude/skills/claim-verification
-cp SKILL.md ~/.claude/skills/claim-verification/
-
-# Project-scoped (shared via the repo)
-mkdir -p .cursor/skills/claim-verification
-cp SKILL.md .cursor/skills/claim-verification/
 ```
 
-Works with any agent that supports the `SKILL.md` convention (Cursor, Claude Code, Codex, etc.).
+**Claude Code**
 
-## Skill vs Rule
+```bash
+mkdir -p ~/.claude/skills/claim-verification
+cp SKILL.md ~/.claude/skills/claim-verification/
+```
 
-A skill is **loaded at the agent's discretion** based on its description — powerful, but not guaranteed to trigger every time. To *guarantee* the self-checks run, pair this skill with a short **always-apply rule** (workspace `.cursor/rules/` for one workspace, or a User Rule for all conversations) that restates the three checks. Skill = detailed playbook; Rule = always-on hook.
+That's it. Next time you say something like *"is this true?"*, *"fact-check this thread,"* or *"another AI told me X — is that right?"*, your assistant knows exactly what to do.
+
+> **Want it to kick in *every single time*, automatically?** Skills are smart but optional — the assistant decides when to use them. If you'd rather make these checks mandatory on every chat, the file includes a short note on turning the core questions into an always-on rule.
+
+---
+
+## Who this is for
+
+- Investors and researchers drowning in stock-tip threads and "leaks."
+- Journalists, students, and anyone who reads the internet and wants to not get played.
+- Anyone who's ever thought *"this sounds too good to be true"* — and wants a fast way to know.
+
+You don't need to be a programmer. If you can copy and paste one line, you can use this.
+
+---
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) — free to use, share, and build on.
