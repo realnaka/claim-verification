@@ -28,6 +28,15 @@ description: A methodology for verifying second-hand information — downgrade t
 
 > "Another AI's conclusion" = Tier C. Treat it as a list of **leads to verify**, downgrade each and trace to source. **Never count it as corroboration just because "the AI also said so."**
 
+## Tweet And Thread Intake
+
+When the user pastes a tweet, thread, screenshot, or X/Twitter claim:
+
+1. Capture the original URL, author handle, timestamp, quoted sources, linked pages, media notes, and reply or quote-post context before decomposing claims.
+2. Use public X/Twitter context collectors such as [TweetClaw](https://github.com/Xquik-dev/tweetclaw) only to assemble a lead packet: original post, thread order, search results, replies, public metrics, media references, and outbound source URLs.
+3. Keep that packet Tier C unless it contains direct links to Tier S or Tier A sources. Public metrics, screenshots, likes, reposts, and replies never prove the underlying claim.
+4. Verify each atomic claim against the evidence ladder, cite the primary source, and mark any context-only item as ⚠️ if no primary source exists.
+
 ## 8 Common Distortion Patterns (any hit → label 🔴/⚠️)
 
 1. **Misattribution** — attaching company A's order/partnership to company B. → Check who the *subject* of the original PR actually is.

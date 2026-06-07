@@ -27,6 +27,8 @@ You paste in a tweet, a news blurb, a research note, a forum post, or even "here
 
 The result: you find out which parts of that "amazing scoop" are real, which are stale, and which someone just made up — in minutes.
 
+For tweet or thread inputs, first preserve the original post URL, author, timestamp, quoted links, media notes, and reply trail. If the user already has [TweetClaw](https://github.com/Xquik-dev/tweetclaw), it can supply that X/Twitter context as a lead packet; the skill still treats the packet as second-hand context until every claim is checked against the evidence ladder.
+
 ---
 
 ## The traps it's built to catch
